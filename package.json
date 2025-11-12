@@ -1,0 +1,19 @@
+{
+  "name": "la-suprema-export",
+  "version": "1.0.0",
+  "description": "Script para exportar modelos a MongoDB Atlas",
+  "main": "export_to_atlas.js",
+  "scripts": {
+    "export": "node export_to_atlas.js",
+    "export-local": "node export_local.js",
+    "export-atlas": "node export_atlas_real.js",
+    "update-schemas": "node update_schemas.js",
+    "migrate": "node migrate_database.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "mongodb": "^6.20.0"
+  }
+}
