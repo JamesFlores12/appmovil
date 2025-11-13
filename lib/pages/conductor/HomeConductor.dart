@@ -43,65 +43,76 @@ class _HomeConductorState extends State<HomeConductor> {
       body: _selectedIndex == 0 
         ? InicioConductor(onPedidosUpdate: _updatePedidosPendientes)
         : _widgetOptions[_selectedIndex],
-      bottomNavigationBar: ClipPath(
-        clipper: BottomCurveClipper(),
-        child: Container(
-          height: 70,
-          color: Colors.green.shade100,
-          child: BottomNavigationBar(
-            currentIndex: _selectedIndex,
-            onTap: _onItemTapped,
-            type: BottomNavigationBarType.fixed,
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            selectedItemColor: Colors.green,
-            unselectedItemColor: Colors.grey.shade600,
-            showSelectedLabels: true,
-            showUnselectedLabels: true,
-            items: [
-              const BottomNavigationBarItem(
-                icon: Icon(Icons.home_outlined), 
-                label: 'Inicio'
-              ),
-              const BottomNavigationBarItem(
-                icon: Icon(Icons.qr_code_scanner), 
-                label: 'Escanear'
-              ),
-              BottomNavigationBarItem(
-                icon: Stack(
-                  children: [
-                    const Icon(Icons.delivery_dining_outlined),
-                    if (_pedidosPendientes > 0)
-                      Positioned(
-                        right: 0,
-                        top: 0,
-                        child: Container(
-                          padding: const EdgeInsets.all(2),
-                          decoration: BoxDecoration(
-                            color: Colors.red,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          constraints: const BoxConstraints(
-                            minWidth: 16,
-                            minHeight: 16,
-                          ),
-                          child: Text(
-                            '$_pedidosPendientes',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 10,
+      bottomNavigationBar: Builder(
+        builder: (context) {
+          final screenHeight = MediaQuery.of(context).size.height;
+          final isSmallScreen = screenHeight < 700;
+          final isVerySmallScreen = screenHeight < 600;
+          
+          return ClipPath(
+            clipper: BottomCurveClipper(),
+            child: Container(
+              height: isVerySmallScreen ? 55 : (isSmallScreen ? 60 : 70),
+              color: Colors.green.shade100,
+              child: BottomNavigationBar(
+                currentIndex: _selectedIndex,
+                onTap: _onItemTapped,
+                type: BottomNavigationBarType.fixed,
+                backgroundColor: Colors.transparent,
+                elevation: 0,
+                selectedItemColor: Colors.green,
+                unselectedItemColor: Colors.grey.shade600,
+                showSelectedLabels: !isVerySmallScreen,
+                showUnselectedLabels: !isVerySmallScreen,
+                selectedFontSize: isSmallScreen ? 10 : 12,
+                unselectedFontSize: isSmallScreen ? 9 : 11,
+                iconSize: isVerySmallScreen ? 18 : (isSmallScreen ? 20 : 24),
+                items: [
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.home_outlined), 
+                    label: isVerySmallScreen ? '' : 'Inicio'
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.qr_code_scanner), 
+                    label: isVerySmallScreen ? '' : 'Escanear'
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Stack(
+                      children: [
+                        const Icon(Icons.delivery_dining_outlined),
+                        if (_pedidosPendientes > 0)
+                          Positioned(
+                            right: 0,
+                            top: 0,
+                            child: Container(
+                              padding: EdgeInsets.all(isSmallScreen ? 1 : 2),
+                              decoration: BoxDecoration(
+                                color: Colors.red,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              constraints: BoxConstraints(
+                                minWidth: isSmallScreen ? 12 : 16,
+                                minHeight: isSmallScreen ? 12 : 16,
+                              ),
+                              child: Text(
+                                '$_pedidosPendientes',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: isSmallScreen ? 8 : 10,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
                             ),
-                            textAlign: TextAlign.center,
                           ),
-                        ),
-                      ),
-                  ],
-                ),
-                label: 'Pedidos'
+                      ],
+                    ),
+                    label: isVerySmallScreen ? '' : 'Pedidos'
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -150,39 +161,57 @@ class _ConductorDrawerState extends State<ConductorDrawer> {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isSmallScreen = screenHeight < 700;
+    
     return Drawer(
+      width: screenWidth * 0.75,
       child: Column(
         children: [
           ClipPath(
             clipper: TopCurveClipper(),
             child: Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(32),
+              padding: EdgeInsets.all(isSmallScreen ? 20 : 32),
               color: Colors.green,
               child: SafeArea(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Hola',
-                        style: TextStyle(color: Colors.white, fontSize: 18)),
-                    Text(userName,
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 20)),
-                    const SizedBox(height: 8),
+                    Text(
+                      'Hola',
+                      style: TextStyle(
+                        color: Colors.white, 
+                        fontSize: isSmallScreen ? 14 : 18
+                      ),
+                    ),
+                    Text(
+                      userName,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: isSmallScreen ? 16 : 20,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 2,
+                    ),
+                    SizedBox(height: isSmallScreen ? 4 : 8),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: isSmallScreen ? 8 : 12, 
+                        vertical: isSmallScreen ? 2 : 4
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: const Text(
+                      child: Text(
                         'Conductor',
                         style: TextStyle(
                           color: Colors.green,
                           fontWeight: FontWeight.bold,
-                          fontSize: 12,
+                          fontSize: isSmallScreen ? 10 : 12,
                         ),
                       ),
                     ),
@@ -191,43 +220,86 @@ class _ConductorDrawerState extends State<ConductorDrawer> {
               ),
             ),
           ),
-          ListTile(
-            leading: const Icon(Icons.person_outline, color: Colors.green),
-            title: const Text('Mi perfil'),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const PerfilCliente()));
-            },
+          Expanded(
+            child: ListView(
+              padding: EdgeInsets.zero,
+              children: [
+                ListTile(
+                  leading: Icon(
+                    Icons.person_outline, 
+                    color: Colors.green,
+                    size: isSmallScreen ? 20 : 24,
+                  ),
+                  title: Text(
+                    'Mi perfil',
+                    style: TextStyle(fontSize: isSmallScreen ? 13 : 16),
+                  ),
+                  dense: isSmallScreen,
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const PerfilCliente()));
+                  },
+                ),
+                const Divider(),
+                ListTile(
+                  leading: Icon(
+                    Icons.description_outlined, 
+                    color: Colors.green,
+                    size: isSmallScreen ? 20 : 24,
+                  ),
+                  title: Text(
+                    'Términos y condiciones',
+                    style: TextStyle(fontSize: isSmallScreen ? 13 : 16),
+                  ),
+                  dense: isSmallScreen,
+                ),
+                ListTile(
+                  leading: Icon(
+                    Icons.help_outline, 
+                    color: Colors.green,
+                    size: isSmallScreen ? 20 : 24,
+                  ),
+                  title: Text(
+                    'Centro de ayuda',
+                    style: TextStyle(fontSize: isSmallScreen ? 13 : 16),
+                  ),
+                  dense: isSmallScreen,
+                ),
+                ListTile(
+                  leading: Icon(
+                    Icons.logout, 
+                    color: Colors.green,
+                    size: isSmallScreen ? 20 : 24,
+                  ),
+                  title: Text(
+                    'Cerrar sesión',
+                    style: TextStyle(fontSize: isSmallScreen ? 13 : 16),
+                  ),
+                  dense: isSmallScreen,
+                  onTap: () async {
+                    await SessionService.clearSession();
+                    Navigator.pop(context);
+                    Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const IniciarSesionCliente()));
+                  },
+                ),
+              ],
+            ),
           ),
-          const Divider(),
-          const ListTile(
-            leading: Icon(Icons.description_outlined, color: Colors.green),
-            title: Text('Términos y condiciones'),
-          ),
-          const ListTile(
-            leading: Icon(Icons.help_outline, color: Colors.green),
-            title: Text('Centro de ayuda'),
-          ),
-          ListTile(
-            leading: const Icon(Icons.logout, color: Colors.green),
-            title: const Text('Cerrar sesión'),
-            onTap: () async {
-              await SessionService.clearSession();
-              Navigator.pop(context);
-              Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const IniciarSesionCliente()));
-            },
-          ),
-          const Spacer(),
-          const Padding(
-            padding: EdgeInsets.only(bottom: 16),
-            child: Text('Versión 1.11.1.7727',
-                style: TextStyle(color: Colors.grey)),
+          Padding(
+            padding: EdgeInsets.only(bottom: isSmallScreen ? 8 : 16),
+            child: Text(
+              'Versión 1.11.1.7727',
+              style: TextStyle(
+                color: Colors.grey,
+                fontSize: isSmallScreen ? 10 : 12,
+              ),
+            ),
           ),
         ],
       ),

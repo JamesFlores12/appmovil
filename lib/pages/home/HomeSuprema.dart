@@ -40,35 +40,57 @@ class _HomeSupremaState extends State<HomeSuprema> {
       backgroundColor: Colors.white,
       drawer: const CustomDrawer(),
       body: SafeArea(child: _widgetOptions[_selectedIndex]),
-      bottomNavigationBar: ClipPath(
-        clipper: BottomCurveClipper(),
-        child: Container(
-          height: 70,
-          color: Colors.amber.shade100,
-          child: BottomNavigationBar(
-            currentIndex: _selectedIndex,
-            onTap: _onItemTapped,
-            type: BottomNavigationBarType.fixed,
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            selectedItemColor: Colors.red,
-            unselectedItemColor: Colors.grey.shade600,
-            showSelectedLabels: true,
-            showUnselectedLabels: true,
-            items: const [
-              BottomNavigationBarItem(
-                  icon: Icon(Icons.home_outlined), label: 'Inicio'),
-              BottomNavigationBarItem(
-                  icon: Icon(Icons.favorite_border), label: 'Favoritos'),
-              BottomNavigationBarItem(
-                  icon: Icon(Icons.smart_toy_outlined), label: 'Asistente'),
-              BottomNavigationBarItem(
-                  icon: Icon(Icons.inventory_2_outlined), label: 'Pedidos'),
-              BottomNavigationBarItem(
-                  icon: Icon(Icons.shopping_cart_outlined), label: 'Carrito'),
-            ],
-          ),
-        ),
+      bottomNavigationBar: Builder(
+        builder: (context) {
+          final screenHeight = MediaQuery.of(context).size.height;
+          final screenWidth = MediaQuery.of(context).size.width;
+          final isSmallScreen = screenHeight < 700;
+          final isVerySmallScreen = screenHeight < 600;
+          
+          return ClipPath(
+            clipper: BottomCurveClipper(),
+            child: Container(
+              height: isVerySmallScreen ? 55 : (isSmallScreen ? 60 : 70),
+              color: Colors.amber.shade100,
+              child: BottomNavigationBar(
+                currentIndex: _selectedIndex,
+                onTap: _onItemTapped,
+                type: BottomNavigationBarType.fixed,
+                backgroundColor: Colors.transparent,
+                elevation: 0,
+                selectedItemColor: Colors.red,
+                unselectedItemColor: Colors.grey.shade600,
+                showSelectedLabels: !isVerySmallScreen,
+                showUnselectedLabels: !isVerySmallScreen,
+                selectedFontSize: isSmallScreen ? 10 : 12,
+                unselectedFontSize: isSmallScreen ? 9 : 11,
+                iconSize: isVerySmallScreen ? 18 : (isSmallScreen ? 20 : 24),
+                items: [
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.home_outlined), 
+                    label: isVerySmallScreen ? '' : 'Inicio'
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.favorite_border), 
+                    label: isVerySmallScreen ? '' : 'Favoritos'
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.smart_toy_outlined), 
+                    label: isVerySmallScreen ? '' : 'Asistente'
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.inventory_2_outlined), 
+                    label: isVerySmallScreen ? '' : 'Pedidos'
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.shopping_cart_outlined), 
+                    label: isVerySmallScreen ? '' : 'Carrito'
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -283,87 +305,160 @@ class _CustomDrawerState extends State<CustomDrawer> {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isSmallScreen = screenHeight < 700;
+    
     return Drawer(
+      width: screenWidth * 0.75,
       child: Column(
         children: [
           ClipPath(
             clipper: TopCurveClipper(),
             child: Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(32),
+              padding: EdgeInsets.all(isSmallScreen ? 20 : 32),
               color: Colors.red,
               child: SafeArea(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Hola',
-                        style: TextStyle(color: Colors.white, fontSize: 18)),
-                    Text(userName,
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 20)),
+                    Text(
+                      'Hola',
+                      style: TextStyle(
+                        color: Colors.white, 
+                        fontSize: isSmallScreen ? 14 : 18
+                      ),
+                    ),
+                    Text(
+                      userName,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: isSmallScreen ? 16 : 20,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 2,
+                    ),
                   ],
                 ),
               ),
             ),
           ),
-          ListTile(
-            leading: const Icon(Icons.person_outline, color: Colors.red),
-            title: const Text('Mi perfil'),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const PerfilCliente()));
-            },
+          Expanded(
+            child: ListView(
+              padding: EdgeInsets.zero,
+              children: [
+                ListTile(
+                  leading: Icon(
+                    Icons.person_outline, 
+                    color: Colors.red,
+                    size: isSmallScreen ? 20 : 24,
+                  ),
+                  title: Text(
+                    'Mi perfil',
+                    style: TextStyle(fontSize: isSmallScreen ? 13 : 16),
+                  ),
+                  dense: isSmallScreen,
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const PerfilCliente()));
+                  },
+                ),
+                ListTile(
+                  leading: Icon(
+                    Icons.storefront_outlined, 
+                    color: Colors.red,
+                    size: isSmallScreen ? 20 : 24,
+                  ),
+                  title: Text(
+                    'Mis ubicaciones',
+                    style: TextStyle(fontSize: isSmallScreen ? 13 : 16),
+                  ),
+                  dense: isSmallScreen,
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.push(context,
+                        MaterialPageRoute(builder: (context) => const MisUbicaciones()));
+                  },
+                ),
+                ListTile(
+                  leading: Icon(
+                    Icons.business_outlined, 
+                    color: Colors.red,
+                    size: isSmallScreen ? 20 : 24,
+                  ),
+                  title: Text(
+                    'NITs / Razón Social',
+                    style: TextStyle(fontSize: isSmallScreen ? 13 : 16),
+                  ),
+                  dense: isSmallScreen,
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.push(context,
+                        MaterialPageRoute(builder: (context) => const MisFacturas()));
+                  },
+                ),
+                const Divider(),
+                ListTile(
+                  leading: Icon(
+                    Icons.description_outlined, 
+                    color: Colors.red,
+                    size: isSmallScreen ? 20 : 24,
+                  ),
+                  title: Text(
+                    'Términos y condiciones',
+                    style: TextStyle(fontSize: isSmallScreen ? 13 : 16),
+                  ),
+                  dense: isSmallScreen,
+                ),
+                ListTile(
+                  leading: Icon(
+                    Icons.help_outline, 
+                    color: Colors.red,
+                    size: isSmallScreen ? 20 : 24,
+                  ),
+                  title: Text(
+                    'Centro de ayuda',
+                    style: TextStyle(fontSize: isSmallScreen ? 13 : 16),
+                  ),
+                  dense: isSmallScreen,
+                ),
+                ListTile(
+                  leading: Icon(
+                    Icons.logout, 
+                    color: Colors.red,
+                    size: isSmallScreen ? 20 : 24,
+                  ),
+                  title: Text(
+                    'Cerrar sesión',
+                    style: TextStyle(fontSize: isSmallScreen ? 13 : 16),
+                  ),
+                  dense: isSmallScreen,
+                  onTap: () async {
+                    await SessionService.clearSession();
+                    Navigator.pop(context);
+                    Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const IniciarSesionCliente()));
+                  },
+                ),
+              ],
+            ),
           ),
-          ListTile(
-            leading: const Icon(Icons.storefront_outlined, color: Colors.red),
-            title: const Text('Mis ubicaciones'),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.push(context,
-                  MaterialPageRoute(builder: (context) => const MisUbicaciones()));
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.business_outlined, color: Colors.red),
-            title: const Text('NITs / Razón Social'),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.push(context,
-                  MaterialPageRoute(builder: (context) => const MisFacturas()));
-            },
-          ),
-
-          const Divider(),
-          const ListTile(
-            leading: Icon(Icons.description_outlined, color: Colors.red),
-            title: Text('Términos y condiciones'),
-          ),
-          const ListTile(
-            leading: Icon(Icons.help_outline, color: Colors.red),
-            title: Text('Centro de ayuda'),
-          ),
-          ListTile(
-            leading: const Icon(Icons.logout, color: Colors.red),
-            title: const Text('Cerrar sesión'),
-            onTap: () async {
-              await SessionService.clearSession();
-              Navigator.pop(context);
-              Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const IniciarSesionCliente()));
-            },
-          ),
-          const Spacer(),
-          const Padding(
-            padding: EdgeInsets.only(bottom: 16),
-            child: Text('Versión 1.11.1.7727',
-                style: TextStyle(color: Colors.grey)),
+          Padding(
+            padding: EdgeInsets.only(bottom: isSmallScreen ? 8 : 16),
+            child: Text(
+              'Versión 1.11.1.7727',
+              style: TextStyle(
+                color: Colors.grey,
+                fontSize: isSmallScreen ? 10 : 12,
+              ),
+            ),
           ),
         ],
       ),

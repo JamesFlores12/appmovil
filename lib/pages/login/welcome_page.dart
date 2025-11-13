@@ -9,145 +9,176 @@ class WelcomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isSmallScreen = screenHeight < 700;
+    
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Stack(
-        children: [
-          Column(
-            children: [
-              // Parte superior con curva roja y logo
-              ClipPath(
-                clipper: BottomWaveClipper(),
-                child: Container(
-                  width: double.infinity,
-                  color: const Color(0xFFD50000),
-                  padding: const EdgeInsets.fromLTRB(24, 48, 24, 64),
-                  child: Column(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: screenHeight - MediaQuery.of(context).padding.top),
+            child: Column(
+              children: [
+                // Parte superior con curva roja y logo
+                ClipPath(
+                  clipper: BottomWaveClipper(),
+                  child: Container(
+                    width: double.infinity,
+                    color: const Color(0xFFD50000),
+                    padding: EdgeInsets.fromLTRB(
+                      screenWidth * 0.06, 
+                      isSmallScreen ? 20 : 48, 
+                      screenWidth * 0.06, 
+                      isSmallScreen ? 40 : 64
+                    ),
+                    child: Column(
+                      children: [
+                        Image.asset(
+                          'lib/assets/logo.png',
+                          width: screenWidth * 0.4,
+                          height: isSmallScreen ? 80 : 120,
+                          fit: BoxFit.contain,
+                        ),
+                        SizedBox(height: isSmallScreen ? 5 : 10),
+                        Text(
+                          '¡Bienvenido!',
+                          style: TextStyle(
+                            fontSize: isSmallScreen ? 24 : 28,
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: isSmallScreen ? 5 : 10),
+                        Text(
+                          'Si es la primera vez que ingresas\ndebes registrarte',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: isSmallScreen ? 14 : 16,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        SizedBox(height: isSmallScreen ? 15 : 25),
+                        SizedBox(
+                          width: screenWidth * 0.7,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const CrearCuentaCliente(),
+                                ),
+                              );
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFFFFC107),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: screenWidth * 0.08, 
+                                vertical: isSmallScreen ? 12 : 14
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(15),
+                              ),
+                            ),
+                            child: Text(
+                              'Registrarme',
+                              style: TextStyle(
+                                fontSize: isSmallScreen ? 14 : 16,
+                                color: Colors.black,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                SizedBox(height: isSmallScreen ? 30 : 60),
+
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.06),
+                  child: Text(
+                    'Si ya tienes una cuenta\ninicia sesión para continuar',
+                    style: TextStyle(fontSize: isSmallScreen ? 14 : 16),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+
+                SizedBox(height: isSmallScreen ? 20 : 40),
+
+                SizedBox(
+                  width: screenWidth * 0.7,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const IniciarSesionCliente(),
+                        ),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFFFC107),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: screenWidth * 0.08, 
+                        vertical: isSmallScreen ? 12 : 14
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                    ),
+                    child: Text(
+                      'Iniciar sesión',
+                      style: TextStyle(
+                        fontSize: isSmallScreen ? 14 : 16,
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+
+                SizedBox(height: isSmallScreen ? 20 : 30),
+
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.06),
+                  child: Wrap(
+                    alignment: WrapAlignment.center,
                     children: [
-                      Image.asset(
-                        'lib/assets/logo.png',
-                        width: 180,
-                        height: 120,
-                        fit: BoxFit.contain,
+                      Text(
+                        '¿Olvidaste tu contraseña? ',
+                        style: TextStyle(fontSize: isSmallScreen ? 12 : 14),
                       ),
-                      const SizedBox(height: 10),
-                      const Text(
-                        '¡Bienvenido!',
-                        style: TextStyle(
-                          fontSize: 28,
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      const Text(
-                        'Si es la primera vez que ingresas\ndebes registrarte',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 25),
-                      ElevatedButton(
-                        onPressed: () {
+                      GestureDetector(
+                        onTap: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const CrearCuentaCliente(),
+                              builder: (context) => const RecuperarContrasena(),
                             ),
                           );
                         },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFFFC107), // Amarillo
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 30, vertical: 14),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(15),
-                          ),
-                        ),
-                        child: const Text(
-                          'Registrarme',
+                        child: Text(
+                          'Recuperar',
                           style: TextStyle(
-                            fontSize: 16,
                             color: Colors.black,
                             fontWeight: FontWeight.bold,
+                            decoration: TextDecoration.underline,
+                            fontSize: isSmallScreen ? 12 : 14,
                           ),
                         ),
                       ),
                     ],
                   ),
                 ),
-              ),
-
-              const SizedBox(height: 60),
-
-              const Text(
-                'Si ya tienes una cuenta\ninicia sesión para continuar',
-                style: TextStyle(fontSize: 16),
-                textAlign: TextAlign.center,
-              ),
-
-              const SizedBox(height: 40),
-
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const IniciarSesionCliente(),
-                    ),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFFC107), // Amarillo
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 30, vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                ),
-                child: const Text(
-                  'Iniciar sesión',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 30),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text('¿Olvidaste tu contraseña? '),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const RecuperarContrasena(),
-                        ),
-                      );
-                    },
-                    child: const Text(
-                      'Recuperar',
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontWeight: FontWeight.bold,
-                        decoration: TextDecoration.underline,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
+                SizedBox(height: 20),
+              ],
+            ),
           ),
-
-
-        ],
+        ),
       ),
     );
   }

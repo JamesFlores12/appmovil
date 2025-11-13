@@ -40,11 +40,18 @@ class _CrearCuentaClienteState extends State<CrearCuentaCliente> {
   }
 
   InputDecoration _input(String hint) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final isSmallScreen = screenHeight < 700;
+    
     return InputDecoration(
       hintText: hint,
+      hintStyle: TextStyle(fontSize: isSmallScreen ? 12 : 14),
       filled: true,
       fillColor: Colors.white,
-      contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+      contentPadding: EdgeInsets.symmetric(
+        vertical: isSmallScreen ? 10 : 14, 
+        horizontal: 16
+      ),
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
     );
   }
@@ -144,75 +151,102 @@ class _CrearCuentaClienteState extends State<CrearCuentaCliente> {
 
   @override
   Widget build(BuildContext context) {
+    final screenSize = MediaQuery.of(context).size;
+    final screenHeight = screenSize.height;
+    final screenWidth = screenSize.width;
+    final isSmallScreen = screenHeight < 700;
+    final isVerySmallScreen = screenHeight < 600;
+    
     return Scaffold(
       backgroundColor: const Color(0xFFC00000),
       body: SafeArea(
-        child: Stack(
-          children: [
-            SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  children: [
-                    Image.asset('lib/assets/logo.png', height: 100),
-                    const SizedBox(height: 12),
-                    const Text("Bienvenido",
-                        style: TextStyle(
-                            fontSize: 28,
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold)),
-                    const Text("Ingresa tus datos para registrarte",
-                        style: TextStyle(color: Colors.white70)),
-                    const SizedBox(height: 32),
-                    _buildTextField(nombreController, "Nombre"),
-                    const SizedBox(height: 12),
-                    _buildTextField(apellidoController, "Apellido"),
-                    const SizedBox(height: 12),
-                    _buildEmailField(),
-                    const SizedBox(height: 12),
-                    _buildTextField(telefonoController, "Teléfono", keyboard: TextInputType.phone),
-                    const SizedBox(height: 12),
-                    TextFormField(
-                      controller: codigoAccesoController,
-                      decoration: _input("Código de acceso").copyWith(
-                        enabled: false,
-                        fillColor: Colors.grey[200],
-                      ),
-                      validator: (v) => v == null || v.isEmpty ? 'Campo requerido' : null,
-                    ),
-                    const SizedBox(height: 12),
-                    _buildPasswordField(),
-                    const SizedBox(height: 12),
-                    _buildConfirmPasswordField(),
-                    const SizedBox(height: 24),
-                    SizedBox(
-                      width: double.infinity,
-                      height: 50,
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.yellow[700],
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                        ),
-                        onPressed: isSubmitting ? null : _registrar,
-                        child: isSubmitting
-                            ? const CircularProgressIndicator(
-                                valueColor: AlwaysStoppedAnimation(Colors.black),
-                              )
-                            : const Text(
-                                "Registrarme",
-                                style: TextStyle(
-                                    fontWeight: FontWeight.bold, color: Colors.black),
-                              ),
-                      ),
-                    ),
-                  ],
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(
+            horizontal: screenWidth * 0.06, 
+            vertical: isVerySmallScreen ? 16 : (isSmallScreen ? 24 : 32)
+          ),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              children: [
+                Image.asset(
+                  'lib/assets/logo.png', 
+                  height: isVerySmallScreen ? 60 : (isSmallScreen ? 80 : 100),
+                  fit: BoxFit.contain,
                 ),
-              ),
+                SizedBox(height: isSmallScreen ? 8 : 12),
+                Text(
+                  "Bienvenido",
+                  style: TextStyle(
+                    fontSize: isVerySmallScreen ? 22 : (isSmallScreen ? 24 : 28),
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  "Ingresa tus datos para registrarte",
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: isVerySmallScreen ? 12 : (isSmallScreen ? 13 : 14),
+                  ),
+                ),
+                SizedBox(height: isVerySmallScreen ? 16 : (isSmallScreen ? 24 : 32)),
+                _buildTextField(nombreController, "Nombre"),
+                SizedBox(height: isSmallScreen ? 8 : 12),
+                _buildTextField(apellidoController, "Apellido"),
+                SizedBox(height: isSmallScreen ? 8 : 12),
+                _buildEmailField(),
+                SizedBox(height: isSmallScreen ? 8 : 12),
+                _buildTextField(telefonoController, "Teléfono", keyboard: TextInputType.phone),
+                SizedBox(height: isSmallScreen ? 8 : 12),
+                TextFormField(
+                  controller: codigoAccesoController,
+                  style: TextStyle(fontSize: isSmallScreen ? 12 : 14),
+                  decoration: _input("Código de acceso").copyWith(
+                    enabled: false,
+                    fillColor: Colors.grey[200],
+                  ),
+                  validator: (v) => v == null || v.isEmpty ? 'Campo requerido' : null,
+                ),
+                SizedBox(height: isSmallScreen ? 8 : 12),
+                _buildPasswordField(),
+                SizedBox(height: isSmallScreen ? 8 : 12),
+                _buildConfirmPasswordField(),
+                SizedBox(height: isVerySmallScreen ? 16 : (isSmallScreen ? 20 : 24)),
+                SizedBox(
+                  width: double.infinity,
+                  height: isSmallScreen ? 45 : 50,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.yellow[700],
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                    ),
+                    onPressed: isSubmitting ? null : _registrar,
+                    child: isSubmitting
+                        ? SizedBox(
+                            width: isSmallScreen ? 16 : 20,
+                            height: isSmallScreen ? 16 : 20,
+                            child: const CircularProgressIndicator(
+                              valueColor: AlwaysStoppedAnimation(Colors.black),
+                              strokeWidth: 2,
+                            ),
+                          )
+                        : Text(
+                            "Registrarme",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold, 
+                              color: Colors.black,
+                              fontSize: isVerySmallScreen ? 14 : (isSmallScreen ? 15 : 16),
+                            ),
+                          ),
+                  ),
+                ),
+                SizedBox(height: 20),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -220,19 +254,27 @@ class _CrearCuentaClienteState extends State<CrearCuentaCliente> {
 
   Widget _buildTextField(TextEditingController controller, String hint,
       {TextInputType keyboard = TextInputType.text}) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final isSmallScreen = screenHeight < 700;
+    
     return TextFormField(
       controller: controller,
       decoration: _input(hint),
       keyboardType: keyboard,
+      style: TextStyle(fontSize: isSmallScreen ? 12 : 14),
       validator: (v) => v == null || v.isEmpty ? 'Campo requerido' : null,
     );
   }
 
   Widget _buildEmailField() {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final isSmallScreen = screenHeight < 700;
+    
     return TextFormField(
       controller: correoController,
       keyboardType: TextInputType.emailAddress,
       decoration: _input("Correo electrónico"),
+      style: TextStyle(fontSize: isSmallScreen ? 12 : 14),
       validator: (v) {
         if (v == null || v.isEmpty) return 'Campo requerido';
         if (!v.contains('@')) return 'Correo inválido';
@@ -242,13 +284,19 @@ class _CrearCuentaClienteState extends State<CrearCuentaCliente> {
   }
 
   Widget _buildPasswordField() {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final isSmallScreen = screenHeight < 700;
+    
     return TextFormField(
       controller: passwordController,
       obscureText: !showPassword,
+      style: TextStyle(fontSize: isSmallScreen ? 12 : 14),
       decoration: _input("Nueva contraseña").copyWith(
         suffixIcon: IconButton(
-          icon:
-              Icon(showPassword ? Icons.visibility : Icons.visibility_off),
+          icon: Icon(
+            showPassword ? Icons.visibility : Icons.visibility_off,
+            size: isSmallScreen ? 18 : 24,
+          ),
           onPressed: () => setState(() => showPassword = !showPassword),
         ),
       ),
@@ -261,13 +309,19 @@ class _CrearCuentaClienteState extends State<CrearCuentaCliente> {
   }
 
   Widget _buildConfirmPasswordField() {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final isSmallScreen = screenHeight < 700;
+    
     return TextFormField(
       controller: confirmController,
       obscureText: !showConfirmPassword,
+      style: TextStyle(fontSize: isSmallScreen ? 12 : 14),
       decoration: _input("Repetir nueva contraseña").copyWith(
         suffixIcon: IconButton(
           icon: Icon(
-              showConfirmPassword ? Icons.visibility : Icons.visibility_off),
+            showConfirmPassword ? Icons.visibility : Icons.visibility_off,
+            size: isSmallScreen ? 18 : 24,
+          ),
           onPressed: () =>
               setState(() => showConfirmPassword = !showConfirmPassword),
         ),

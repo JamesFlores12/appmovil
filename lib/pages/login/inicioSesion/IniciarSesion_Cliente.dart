@@ -66,159 +66,233 @@ class _IniciarSesionClienteState extends State<IniciarSesionCliente> {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
+    final screenSize = MediaQuery.of(context).size;
+    final screenHeight = screenSize.height;
+    final screenWidth = screenSize.width;
+    final isSmallScreen = screenHeight < 700;
+    final isVerySmallScreen = screenHeight < 600;
 
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Column(
-        children: [
-          ClipPath(
-            clipper: BottomWaveClipper(),
-            child: Container(
-              width: double.infinity,
-              color: const Color(0xFFD50000),
-              padding: const EdgeInsets.fromLTRB(24, 60, 24, 10),
-              child: Column(
-                children: [
-                  Image.asset('lib/assets/logo.png', width: 160),
-                  const SizedBox(height: 12),
-                  const Text('Bienvenido',
-                      style: TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white)),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Ingresa tus datos para iniciar\nsesión',
-                    style: TextStyle(fontSize: 16, color: Colors.white),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 30),
-                  SizedBox(
-                    width: width * 0.9,
-                    child: TextField(
-                      controller: _emailController,
-                      keyboardType: TextInputType.emailAddress,
-                      decoration: InputDecoration(
-                        filled: true,
-                        fillColor: Colors.white,
-                        hintText: 'Celular o correo electrónico',
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(30),
-                          borderSide: BorderSide.none,
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(
-                            vertical: 16, horizontal: 20),
-                      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: screenHeight - MediaQuery.of(context).padding.top),
+            child: Column(
+              children: [
+                ClipPath(
+                  clipper: BottomWaveClipper(),
+                  child: Container(
+                    width: double.infinity,
+                    color: const Color(0xFFD50000),
+                    padding: EdgeInsets.fromLTRB(
+                      screenWidth * 0.06, 
+                      isVerySmallScreen ? 20 : (isSmallScreen ? 40 : 60), 
+                      screenWidth * 0.06, 
+                      10
                     ),
-                  ),
-                  const SizedBox(height: 20),
-                  SizedBox(
-                    width: width * 0.9,
-                    child: TextField(
-                      controller: _passwordController,
-                      obscureText: _obscurePassword,
-                      decoration: InputDecoration(
-                        filled: true,
-                        fillColor: Colors.white,
-                        hintText: 'Contraseña',
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(30),
-                          borderSide: BorderSide.none,
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(
-                            vertical: 16, horizontal: 20),
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _obscurePassword
-                                ? Icons.visibility_off
-                                : Icons.visibility,
-                            color: Colors.grey,
-                          ),
-                          onPressed: () =>
-                              setState(() => _obscurePassword = !_obscurePassword),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  SizedBox(
-                    width: width * 0.9,
-                    child: Row(
+                    child: Column(
                       children: [
-                        Checkbox(
-                          value: _keepSession,
-                          onChanged: (v) =>
-                              setState(() => _keepSession = v ?? false),
-                          side: const BorderSide(color: Colors.white),
-                          checkColor: Colors.red,
-                          activeColor: Colors.white,
+                        Image.asset(
+                          'lib/assets/logo.png', 
+                          width: screenWidth * 0.35,
+                          height: isVerySmallScreen ? 60 : (isSmallScreen ? 80 : 100),
+                          fit: BoxFit.contain,
                         ),
-                        const Text('Mantener mi sesión iniciada',
-                            style: TextStyle(color: Colors.white)),
+                        SizedBox(height: isSmallScreen ? 8 : 12),
+                        Text(
+                          'Bienvenido',
+                          style: TextStyle(
+                            fontSize: isVerySmallScreen ? 20 : (isSmallScreen ? 22 : 26),
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                        SizedBox(height: isSmallScreen ? 4 : 8),
+                        Text(
+                          'Ingresa tus datos para iniciar\nsesión',
+                          style: TextStyle(
+                            fontSize: isVerySmallScreen ? 12 : (isSmallScreen ? 14 : 16), 
+                            color: Colors.white
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        SizedBox(height: isVerySmallScreen ? 15 : (isSmallScreen ? 20 : 30)),
+                        SizedBox(
+                          width: screenWidth * 0.85,
+                          child: TextField(
+                            controller: _emailController,
+                            keyboardType: TextInputType.emailAddress,
+                            decoration: InputDecoration(
+                              filled: true,
+                              fillColor: Colors.white,
+                              hintText: 'Celular o correo electrónico',
+                              hintStyle: TextStyle(fontSize: isSmallScreen ? 12 : 14),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(30),
+                                borderSide: BorderSide.none,
+                              ),
+                              contentPadding: EdgeInsets.symmetric(
+                                vertical: isSmallScreen ? 12 : 16, 
+                                horizontal: 20
+                              ),
+                            ),
+                            style: TextStyle(fontSize: isSmallScreen ? 12 : 14),
+                          ),
+                        ),
+                        SizedBox(height: isSmallScreen ? 12 : 20),
+                        SizedBox(
+                          width: screenWidth * 0.85,
+                          child: TextField(
+                            controller: _passwordController,
+                            obscureText: _obscurePassword,
+                            decoration: InputDecoration(
+                              filled: true,
+                              fillColor: Colors.white,
+                              hintText: 'Contraseña',
+                              hintStyle: TextStyle(fontSize: isSmallScreen ? 12 : 14),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(30),
+                                borderSide: BorderSide.none,
+                              ),
+                              contentPadding: EdgeInsets.symmetric(
+                                vertical: isSmallScreen ? 12 : 16, 
+                                horizontal: 20
+                              ),
+                              suffixIcon: IconButton(
+                                icon: Icon(
+                                  _obscurePassword
+                                      ? Icons.visibility_off
+                                      : Icons.visibility,
+                                  color: Colors.grey,
+                                  size: isSmallScreen ? 18 : 24,
+                                ),
+                                onPressed: () =>
+                                    setState(() => _obscurePassword = !_obscurePassword),
+                              ),
+                            ),
+                            style: TextStyle(fontSize: isSmallScreen ? 12 : 14),
+                          ),
+                        ),
+                        SizedBox(height: isSmallScreen ? 8 : 14),
+                        SizedBox(
+                          width: screenWidth * 0.85,
+                          child: Row(
+                            children: [
+                              Transform.scale(
+                                scale: isSmallScreen ? 0.8 : 1.0,
+                                child: Checkbox(
+                                  value: _keepSession,
+                                  onChanged: (v) =>
+                                      setState(() => _keepSession = v ?? false),
+                                  side: const BorderSide(color: Colors.white),
+                                  checkColor: Colors.red,
+                                  activeColor: Colors.white,
+                                ),
+                              ),
+                              Expanded(
+                                child: Text(
+                                  'Mantener mi sesión iniciada',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: isVerySmallScreen ? 10 : (isSmallScreen ? 12 : 14),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (_errorMsg != null) ...[
+                          SizedBox(height: isSmallScreen ? 5 : 10),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.075),
+                            child: Text(
+                              _errorMsg!,
+                              style: TextStyle(
+                                color: Colors.yellow,
+                                fontSize: isSmallScreen ? 11 : 13,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ],
+                        SizedBox(height: isVerySmallScreen ? 10 : (isSmallScreen ? 15 : 20)),
+                        SizedBox(
+                          width: screenWidth * 0.6,
+                          height: isSmallScreen ? 40 : 50,
+                          child: ElevatedButton(
+                            onPressed: _loading ? null : _login,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFFFFC107),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(30),
+                              ),
+                              elevation: 4,
+                            ),
+                            child: _loading
+                                ? SizedBox(
+                                    width: isSmallScreen ? 16 : 20,
+                                    height: isSmallScreen ? 16 : 20,
+                                    child: const CircularProgressIndicator(
+                                      valueColor: AlwaysStoppedAnimation(Colors.black),
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : Text(
+                                    'Iniciar sesión',
+                                    style: TextStyle(
+                                      color: Colors.black,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: isVerySmallScreen ? 12 : (isSmallScreen ? 14 : 16),
+                                    ),
+                                  ),
+                          ),
+                        ),
+                        SizedBox(height: isVerySmallScreen ? 20 : (isSmallScreen ? 30 : 40)),
                       ],
                     ),
                   ),
-                  if (_errorMsg != null) ...[
-                    const SizedBox(height: 10),
-                    Text(
-                      _errorMsg!,
-                      style: const TextStyle(color: Colors.yellow),
-                    ),
-                  ],
-                  const SizedBox(height: 20),
-                  SizedBox(
-                    width: width * 0.5,
-                    height: 50,
-                    child: ElevatedButton(
-                      onPressed: _loading ? null : _login,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFFFC107),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30),
+                ),
+                SizedBox(height: isSmallScreen ? 15 : 30),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.06),
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const RecuperarContrasena(),
                         ),
-                        elevation: 4,
-                      ),
-                      child: _loading
-                          ? const CircularProgressIndicator(
-                              valueColor: AlwaysStoppedAnimation(Colors.black))
-                          : const Text('Iniciar sesión',
-                              style: TextStyle(
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 16)),
+                      );
+                    },
+                    child: Wrap(
+                      alignment: WrapAlignment.center,
+                      children: [
+                        Text(
+                          '¿Olvidaste tu contraseña? ',
+                          style: TextStyle(
+                            fontSize: isVerySmallScreen ? 11 : (isSmallScreen ? 12 : 14), 
+                            color: Colors.black
+                          ),
+                        ),
+                        Text(
+                          'Recuperar',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            decoration: TextDecoration.underline,
+                            color: Colors.black,
+                            fontSize: isVerySmallScreen ? 11 : (isSmallScreen ? 12 : 14),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 40),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 30),
-          GestureDetector(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const RecuperarContrasena(),
                 ),
-              );
-            },
-            child: const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text('¿Olvidaste tu contraseña?    ',
-                    style: TextStyle(fontSize: 14, color: Colors.black)),
-                Text('Recuperar',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      decoration: TextDecoration.underline,
-                      color: Colors.black,
-                    )),
+                SizedBox(height: 20),
               ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }

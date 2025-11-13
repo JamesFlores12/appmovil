@@ -7,119 +7,131 @@ class RegistroCliente extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
+    final screenSize = MediaQuery.of(context).size;
+    final screenHeight = screenSize.height;
+    final screenWidth = screenSize.width;
+    final isSmallScreen = screenHeight < 700;
+    final isVerySmallScreen = screenHeight < 600;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFD50000), // Rojo
-      body: Stack(
-        children: [
-          // Fondo blanco curvo con borde inferior rojo
-          Positioned(
-            top: 250,
-            left: 0,
-            right: 0,
-            child: ClipPath(
-              clipper: CurvaHaciaArribaClipper(),
-              child: Container(
-                height: 500,
-                color: Colors.white,
-              ),
+      backgroundColor: const Color(0xFFD50000),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: screenHeight - MediaQuery.of(context).padding.top),
+            child: Stack(
+              children: [
+                // Fondo blanco curvo con borde inferior rojo
+                Positioned(
+                  top: isVerySmallScreen ? 180 : (isSmallScreen ? 220 : 250),
+                  left: 0,
+                  right: 0,
+                  child: ClipPath(
+                    clipper: CurvaHaciaArribaClipper(),
+                    child: Container(
+                      height: screenHeight,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+
+                // Contenido principal
+                Column(
+                  children: [
+                    SizedBox(height: isVerySmallScreen ? 40 : (isSmallScreen ? 60 : 80)),
+
+                    // Imagen portada centrada
+                    Center(
+                      child: Image.asset(
+                        'lib/assets/portada.png',
+                        height: isVerySmallScreen ? 140 : (isSmallScreen ? 180 : 240),
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+
+                    SizedBox(height: isSmallScreen ? 8 : 16),
+
+                    Text(
+                      'Bienvenido',
+                      style: TextStyle(
+                        fontSize: isVerySmallScreen ? 24 : (isSmallScreen ? 28 : 32),
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                      ),
+                    ),
+
+                    SizedBox(height: isVerySmallScreen ? 20 : (isSmallScreen ? 30 : 40)),
+
+                    // Botón Cliente nuevo
+                    SizedBox(
+                      width: screenWidth * 0.8,
+                      height: isSmallScreen ? 50 : 60,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const CrearCuentaCliente(),
+                            ),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFFFC107),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(24),
+                          ),
+                          elevation: 6,
+                        ),
+                        child: Text(
+                          'Cliente nuevo',
+                          style: TextStyle(
+                            fontSize: isVerySmallScreen ? 16 : (isSmallScreen ? 18 : 20),
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    SizedBox(height: isSmallScreen ? 16 : 24),
+
+                    // Botón Cliente antiguo
+                    SizedBox(
+                      width: screenWidth * 0.8,
+                      height: isSmallScreen ? 50 : 60,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => const CrearAntiguoCliente()),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFFFC107),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(24),
+                          ),
+                          elevation: 6,
+                        ),
+                        child: Text(
+                          'Cliente antiguo',
+                          style: TextStyle(
+                            fontSize: isVerySmallScreen ? 16 : (isSmallScreen ? 18 : 20),
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 40),
+                  ],
+                ),
+              ],
             ),
           ),
-
-          // Contenido principal
-          Column(
-            children: [
-              const SizedBox(height: 80),
-
-              // Imagen portada centrada
-              Center(
-                child: Image.asset(
-                  'lib/assets/portada.png',
-                  height: 240,
-                  fit: BoxFit.contain,
-                ),
-              ),
-
-              const SizedBox(height: 16),
-
-              const Text(
-                'Bienvenido',
-                style: TextStyle(
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                ),
-              ),
-
-              const SizedBox(height: 40),
-
-              // Botón Cliente nuevo
-              SizedBox(
-                width: width * 0.85,
-                height: 60,
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            const CrearCuentaCliente(),
-                      ),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFFC107), // Amarillo
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(24),
-                    ),
-                    elevation: 6,
-                  ),
-                  child: const Text(
-                    'Cliente nuevo',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
-                    ),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 24),
-
-              // Botón Cliente antiguo
-              SizedBox(
-                width: width * 0.85,
-                height: 60,
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => const CrearAntiguoCliente()),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFFC107), // Amarillo
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(24),
-                    ),
-                    elevation: 6,
-                  ),
-                  child: const Text(
-                    'Cliente antiguo',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
+        ),
       ),
     );
   }

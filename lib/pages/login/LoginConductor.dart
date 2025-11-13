@@ -16,71 +16,82 @@ class _LoginConductorState extends State<LoginConductor> {
 
   @override
   Widget build(BuildContext context) {
+    final screenSize = MediaQuery.of(context).size;
+    final screenHeight = screenSize.height;
+    final screenWidth = screenSize.width;
+    final isSmallScreen = screenHeight < 700;
+    final isVerySmallScreen = screenHeight < 600;
+    
     return Scaffold(
       backgroundColor: const Color(0xFFD50000),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 28),
+            padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.07),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 16),
+                SizedBox(height: isSmallScreen ? 8 : 16),
                 IconButton(
-                  icon: const Icon(Icons.arrow_back, color: Colors.white),
+                  icon: Icon(
+                    Icons.arrow_back, 
+                    color: Colors.white,
+                    size: isSmallScreen ? 20 : 24,
+                  ),
                   onPressed: () {
-                    Navigator.pop(context); // o tu lógica de navegación
+                    Navigator.pop(context);
                   },
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: isSmallScreen ? 5 : 10),
 
-                // 🧑‍🍳 Logo de La Suprema
+                // Logo de La Suprema
                 Center(
                   child: Image.asset(
-                    'lib/assets/portada.png', // reemplázalo si tiene otro nombre
-                    height: 200,
+                    'lib/assets/portada.png',
+                    height: isVerySmallScreen ? 120 : (isSmallScreen ? 150 : 200),
+                    fit: BoxFit.contain,
                   ),
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: isSmallScreen ? 10 : 20),
 
-                // 🔤 Título
-                const Center(
+                // Título
+                Center(
                   child: Text(
                     "Iniciar sesión",
                     style: TextStyle(
-                      fontSize: 30,
+                      fontSize: isVerySmallScreen ? 22 : (isSmallScreen ? 26 : 30),
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
-                const SizedBox(height: 30),
+                SizedBox(height: isVerySmallScreen ? 15 : (isSmallScreen ? 20 : 30)),
 
-                // 🆔 Campo CI
+                // Campo CI
                 campoTexto(ciController, "Cédigo de Identidad", false),
-                const SizedBox(height: 16),
+                SizedBox(height: isSmallScreen ? 12 : 16),
 
-                // 🔒 Contraseña
+                // Contraseña
                 campoTexto(passController, "Contraseña", obscurePass,
                     toggleObscure: () {
                   setState(() => obscurePass = !obscurePass);
                 }, isPassword: true),
 
-                const SizedBox(height: 16),
+                SizedBox(height: isSmallScreen ? 12 : 16),
 
-                // 🔒 Nueva contraseña
+                // Nueva contraseña
                 campoTexto(
                     newPassController, "Nueva contraseña", obscureNewPass,
                     toggleObscure: () {
                   setState(() => obscureNewPass = !obscureNewPass);
                 }, isPassword: true),
 
-                const SizedBox(height: 30),
+                SizedBox(height: isVerySmallScreen ? 20 : (isSmallScreen ? 25 : 30)),
 
-                // 🟡 Botón
+                // Botón
                 SizedBox(
                   width: double.infinity,
-                  height: 55,
+                  height: isSmallScreen ? 45 : 55,
                   child: ElevatedButton(
                     onPressed: () {
                       // tu lógica de login
@@ -91,17 +102,17 @@ class _LoginConductorState extends State<LoginConductor> {
                         borderRadius: BorderRadius.circular(16),
                       ),
                     ),
-                    child: const Text(
+                    child: Text(
                       "Iniciar sesión",
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: isVerySmallScreen ? 14 : (isSmallScreen ? 16 : 18),
                         color: Colors.black,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 30),
+                SizedBox(height: isSmallScreen ? 20 : 30),
               ],
             ),
           ),
@@ -110,9 +121,12 @@ class _LoginConductorState extends State<LoginConductor> {
     );
   }
 
-  // 🧩 Widget reutilizable para campos de texto
+  // Widget reutilizable para campos de texto
   Widget campoTexto(TextEditingController controller, String hint, bool obscure,
       {VoidCallback? toggleObscure, bool isPassword = false}) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final isSmallScreen = screenHeight < 700;
+    
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -121,15 +135,21 @@ class _LoginConductorState extends State<LoginConductor> {
       child: TextField(
         controller: controller,
         obscureText: obscure,
+        style: TextStyle(fontSize: isSmallScreen ? 12 : 14),
         decoration: InputDecoration(
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: 16, 
+            vertical: isSmallScreen ? 12 : 16
+          ),
           hintText: hint,
+          hintStyle: TextStyle(fontSize: isSmallScreen ? 12 : 14),
           border: InputBorder.none,
           suffixIcon: isPassword
               ? IconButton(
                   icon: Icon(
                     obscure ? Icons.visibility_off : Icons.visibility,
                     color: Colors.grey,
+                    size: isSmallScreen ? 18 : 24,
                   ),
                   onPressed: toggleObscure,
                 )
